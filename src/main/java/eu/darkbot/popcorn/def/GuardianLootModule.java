@@ -42,7 +42,7 @@ public class GuardianLootModule extends LootModule implements Configurable<Guard
 
     @Override
     public void onTickModule() {
-        Optional<Player> enemy = entities.getPlayers().stream()
+        Optional<? extends Player> enemy = entities.getPlayers().stream()
                 .filter(p -> p.isValid() && p.getEntityInfo().isEnemy())
                 .filter(p -> !p.isBlacklisted())
                 .filter(p -> hero.distanceTo(p) <= config.attackRange)
